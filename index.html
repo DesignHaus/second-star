@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Second Star</title>
+<meta name="claude:search" content="A realistic 3D web and VR game: steer a flying golden ship with your hands around Neverland, land for a tea party at the Lost Boys' tree, sing with mermaids, open a treasure chest, and fly through a star to moonlit London to collect Wendy, John and Michael from their nursery window. Runs on Meta Quest 3, Apple Vision Pro, phones and desktop. Also called the Peter Pan ship game, flying ship game or Neverland VR.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f0b545' d='M12 1l3.2 7 7.800.9-5.800 5.2 1.600 7.700L12 18l-6.800 3.800 1.600-7.700L1 8.9 8.800 8z'/%3E%3C/svg%3E"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#3a1b04;--gold:#f0b545;--paper:#f3dfb2;--safeb:env(safe-area-inset-bottom,0px);--safet:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#e39a63;font:18px/1.4 "IM Fell English",Georgia,serif;color:var(--paper);-webkit-user-select:none;user-select:none;touch-action:none;overscroll-behavior:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sc{font-family:"IM Fell English SC","IM Fell English",Georgia,serif}
+.pill{min-height:54px;padding:10px 28px 12px;border-radius:30px;font-size:23px;line-height:1.1;color:var(--ink);background:linear-gradient(#f9dc8a,#dc9c2c 55%,#b06d14);box-shadow:0 0 0 2px #5a300a,inset 0 0 0 2px #fff3c8aa,0 6px 22px #2a120480}
+.pill:active{transform:translateY(1px);filter:brightness(1.08)}
+#title{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:calc(7vh + var(--safet)) 22px calc(6vh + var(--safeb));transition:opacity .8s;background:linear-gradient(#0b2a5a99,#0b2a5a00 34%,#2a120400 60%,#2a1204aa)}
+#title h1{margin:0;font-weight:400;font-size:clamp(54px,13vw,124px);line-height:.92;color:#fff6da;text-shadow:0 2px 0 #7a4308,0 6px 34px #3a1b04cc}
+#title p{margin:14px auto 0;max-width:25em;font-size:clamp(18px,2.4vw,23px);color:#fff6e2;text-shadow:0 1px 10px #2a1204}
+#go{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:center;min-height:58px}
+#vrnote{flex-basis:100%;font-size:16px;color:#fff1d2;text-shadow:0 1px 8px #2a1204;margin:2px 0 0}
+#bar{width:min(320px,70vw);height:10px;border-radius:6px;background:#2a120499;overflow:hidden;box-shadow:0 0 0 2px #5a300a}#bar i{display:block;height:100%;width:3%;background:linear-gradient(90deg,#dc9c2c,#fff0b0);transition:width .25s}
+#hud{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .5s}#hud.on{opacity:1}#hud button,#stick{pointer-events:auto}
+#say{position:absolute;left:50%;top:calc(12px + var(--safet));transform:translateX(-50%);width:min(560px,calc(100vw - 150px));color:var(--ink);background:radial-gradient(#fbeecd,#ecd39c);border-radius:18px;box-shadow:0 0 0 2px #8a5a1e,0 6px 20px #2a120466;padding:9px 18px 11px;font-size:clamp(16px,2.1vw,20px);line-height:1.25;text-align:center;opacity:0;transition:opacity .35s}#say.on{opacity:1}
+#say b{font-family:"IM Fell English SC",serif;font-weight:400;color:#9a4d08}
+#acts{position:absolute;left:50%;bottom:calc(22px + var(--safeb));transform:translateX(-50%);display:flex;flex-direction:column-reverse;gap:10px;align-items:center;width:max-content;max-width:46vw}
+#acts .pill{animation:pop .3s}@keyframes pop{from{transform:scale(.8);opacity:0}}
+.round{width:52px;height:52px;border-radius:50%;background:#2a1204b0;box-shadow:0 0 0 2px #f0b545cc;color:#ffe9b8;display:grid;place-items:center}.round svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#tl{position:absolute;left:14px;top:calc(12px + var(--safet))}#tr{position:absolute;right:14px;top:calc(12px + var(--safet))}
+#stick{position:absolute;left:18px;bottom:calc(20px + var(--safeb));width:132px;height:132px;border-radius:50%;background:radial-gradient(#2a120455,#2a120499);box-shadow:0 0 0 2px #f0b54599;touch-action:none}
+#stick i{position:absolute;left:41px;top:41px;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff0b0,#dc9c2c 60%,#a9660f);box-shadow:0 3px 10px #0006}
+#stick span{position:absolute;font-size:14px;color:#ffe9b8;pointer-events:none}#stick .u{top:4px;left:0;right:0;text-align:center}#stick .d{bottom:3px;left:0;right:0;text-align:center}
+#spd{position:absolute;right:18px;bottom:calc(20px + var(--safeb));display:flex;flex-direction:column;gap:10px;align-items:center}#spd .round{width:58px;height:58px}#spd span{font-size:15px;color:#ffe9b8;text-shadow:0 1px 5px #000}
+#keys{position:absolute;left:14px;bottom:14px;max-width:46vw;padding:6px 14px 8px;border-radius:16px;background:#2a1204b8;font-size:16px;line-height:1.3;color:#ffeecb;display:none}
+#map{position:fixed;inset:0;background:#1a0b03b8;display:none;place-items:center;padding:16px}#map.on{display:grid}#map .m{position:relative;width:min(92vw,78vh,640px);aspect-ratio:1;border-radius:14px;background:#e4cc9a center/cover;box-shadow:0 0 0 4px #5a300a,0 20px 60px #000a}
+#map .m button{position:absolute;transform:translate(-50%,-50%);width:26%;height:15%;border-radius:14px}#map .m button:hover{background:#f0b54555}#map .x{margin-top:14px}
+#map p{margin:0 0 12px;text-align:center;color:#ffeecb;font-size:20px}#map>div{display:flex;flex-direction:column;align-items:center}
+#fade{position:fixed;inset:0;background:#fff4d8;opacity:0;pointer-events:none;transition:opacity .4s}
+.fine #stick,.fine #spd{display:none}.fine #keys{display:block}
+.ashore #stick,.ashore #spd,.ashore #keys,.moored #stick,.moored #spd,.moored #keys{display:none}
+@media (max-height:480px){#stick{transform:scale(.86);transform-origin:left bottom}#title{padding-top:4vh}#title h1{font-size:60px}}
+@media (max-width:520px){#acts{bottom:calc(176px + var(--safeb));max-width:88vw}.ashore #acts,.moored #acts{bottom:calc(30px + var(--safeb))}}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+</head><body>
+<canvas id="c" tabindex="0" aria-label="Second Star game view"></canvas>
+<div id="hud">
+ <div id="tl"><button class="round" id="bmap" aria-label="Open the map"><svg viewBox="0 0 24 24"><path d="M3 6l6-2.5 6 2.5 6-2.5v14.5l-6 2.5-6-2.5-6 2.5zM9 3.5V18M15 6v14.5"/></svg></button></div>
+ <div id="say" role="status" aria-live="polite"></div>
+ <div id="tr"><button class="round" id="bsnd" aria-label="Sound on or off"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w" d="M15.5 9a4.3 4.3 0 010 6M18 6.5a8 8 0 010 11"/></svg></button></div>
+ <div id="stick" aria-label="Steering stick"><span class="u">up</span><span class="d">down</span><i></i></div>
+ <div id="acts"></div>
+ <div id="spd"><button class="round" id="bfast" aria-label="Faster"><svg viewBox="0 0 24 24"><path d="M6 13l6-6 6 6M6 19l6-6 6 6"/></svg></button><span id="kn">sailing</span><button class="round" id="bslow" aria-label="Slower"><svg viewBox="0 0 24 24"><path d="M6 5l6 6 6-6M6 11l6 6 6-6"/></svg></button></div>
+ <div id="keys">A and D steer, W and S rise and sink, Q and E change speed, drag to look, click to touch</div>
+</div>
+<div id="title"><div><h1 class="sc">Second Star</h1><p>Take the wheel of the golden ship and fly it round Neverland.</p></div><div id="go"><div id="bar"><i></i></div></div></div>
+<div id="map"><div><p>Tap a place and the ship will sail there.</p><div class="m" id="mm"></div><button class="pill sc x" id="mx">Close the map</button></div></div>
+<div id="fade"></div>
+<script type="module" src="./js/main.js"></script>
+</body></html>
