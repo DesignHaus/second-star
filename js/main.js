@@ -1,9 +1,9 @@
 // Second Star: the golden ship, where it can go, and everything you can touch.
 import * as THREE from 'three';
 import { GLTFLoader } from '../lib/loaders/GLTFLoader.js';
-import { G, V, SUN, MOON, FOG_DAY, FOG_NIGHT, manager, tex, once, Q, makeSky, makeEnv, makeWater, Island, Jungle, Clouds, Dust, glow, relief, leafMaterial } from './world.js';
-import { Sound } from './sound.js';
-import { Panel, Button, parchment, wrap, star, FONT, BODY } from './ui.js';
+import { G, V, SUN, MOON, FOG_DAY, FOG_NIGHT, manager, tex, once, Q, makeSky, makeEnv, makeWater, Island, Jungle, Clouds, Dust, glow, relief, leafMaterial } from './world.js?v=2612280834';
+import { Sound } from './sound.js?v=2612280834';
+import { Panel, Button, parchment, wrap, star, FONT, BODY } from './ui.js?v=2612280834';
 
 const $ = id => document.getElementById(id), { clamp, lerp, smoothstep } = THREE.MathUtils, rnd = (a, b) => a + Math.random() * (b - a);
 const UA = navigator.userAgent, VISION = !!window.__AVP_TEST || ('xr' in navigator && /Safari/.test(UA) && !/Chrome|Chromium|Android|Oculus/.test(UA)), HEADSET = VISION || /OculusBrowser|Quest|Vision/i.test(UA) || !!window.__XR_TEST, COARSE = matchMedia('(pointer:coarse)').matches, LITE = HEADSET || COARSE;
@@ -70,11 +70,11 @@ const place = (o, p, yaw = 0, parent = scene) => { o.position.copy(p); o.rotatio
 
 /* ------------------------------------------------------------- loading */
 const prog = { v: 0 }; manager.onProgress = (_, a, b) => bar(.25 + .75 * a / b); const bar = v => { prog.v = Math.max(prog.v, v); const i = document.querySelector('#bar i'); if (i) i.style.width = prog.v * 100 + '%'; };
-const gl = new GLTFLoader(manager), glb = async n => { const j = await (await fetch('models/' + n + '.json')).json(), s = atob(j.glb), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); bar(.05 + .04 * ++glb.n); return gl.parseAsync(b.buffer, ''); }; glb.n = 0;
+const gl = new GLTFLoader(manager), glb = async n => { const j = await (await fetch('models/' + n + '.json?v=2612280834')).json(), s = atob(j.glb), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); bar(.05 + .04 * ++glb.n); return gl.parseAsync(b.buffer, ''); }; glb.n = 0;
 const START = [150, 96, 760], YAW0 = .16;
 async function load() {
   size(); addEventListener('resize', size);
-  const json = n => fetch(n).then(r => r.json());
+  const json = n => fetch(n + '?v=2612280834').then(r => r.json());
   const [isleD, ppl, gs, gc, gp, gt, gn] = await Promise.all([json('island.json'), json('people.json'), glb('ship'), glb('camp'), glb('props'), glb('flora'), glb('london')]);
   await Promise.race([document.fonts ? Promise.all([document.fonts.load('30px "IM Fell English SC"'), document.fonts.load('30px "IM Fell English"')]).catch(() => 0) : 0, new Promise(r => setTimeout(r, 2500))]);
   Q.big = LITE && !VISION; Q.lo.value = Q.big ? 1 : 0; isle = new Island(isleD); never.add(isle.group); terrainH = (x, z) => isle.height(x, z); for (const k in SITES) if (SITES[k].shore) SITES[k].shore.y = k === 'lagoon' ? 1.05 : terrainH(SITES[k].shore.x, SITES[k].shore.z) + .04; SITES.tree.dock.y = terrainH(222, 114) + 2.5;
@@ -342,7 +342,7 @@ var stick; stick ||= { x: 0, y: 0 };
 const WORDS = ['still', 'drifting', 'sailing', 'swift', 'flying']; const setThr = d => { S.thr = clamp(Math.round((S.thr + d) * 4) / 4, 0, 1); }; $('bfast').onclick = () => setThr(.25); $('bslow').onclick = () => setThr(-.25);
 $('bsnd').onclick = () => { snd.mute(!snd.muted); $('bsnd').querySelector('.w').style.display = snd.muted ? 'none' : ''; };
 const closeMap = () => $('map').classList.remove('on'); $('mx').onclick = closeMap; $('bmap').onclick = () => { $('map').classList.toggle('on', world === 0 && mode !== 'ashore'); if (world === 1) say('Tink', boarded ? 'The star is up there. Follow me!' : "Wendy's house is north of the river, past the clock tower.", 5); if (mode === 'ashore') say('Tink', 'Back to the ship first, Captain.', 4); };
-$('mm').style.backgroundImage = 'url(tex/map.jpg)'; for (const k of ['tree', 'lagoon', 'cove', 'star']) { const b = document.createElement('button'); b.style.left = SITES[k].map[0] + '%'; b.style.top = SITES[k].map[1] + '%'; b.setAttribute('aria-label', 'Sail to ' + SITES[k].name); b.onclick = () => sailTo(k); $('mm').append(b); }
+$('mm').style.backgroundImage = 'url(tex/map.jpg?v=2612280834)'; for (const k of ['tree', 'lagoon', 'cove', 'star']) { const b = document.createElement('button'); b.style.left = SITES[k].map[0] + '%'; b.style.top = SITES[k].map[1] + '%'; b.setAttribute('aria-label', 'Sail to ' + SITES[k].name); b.onclick = () => sailTo(k); $('mm').append(b); }
 function flatInput(dt) {
   input.steer = (keys.KeyA || keys.ArrowLeft ? 1 : 0) - (keys.KeyD || keys.ArrowRight ? 1 : 0) - stick.x * Math.abs(stick.x) ** .3; input.up = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) - stick.y * Math.abs(stick.y) ** .3; if (mode === 'sail' && (Math.abs(input.steer) > .4 || Math.abs(input.up) > .4)) { path = null; mode = 'fly'; setActions([]); }
   if (look.ty != null) { const a = 1 - Math.exp(-dt * 2.2); look.y += Math.atan2(Math.sin(look.ty - look.y), Math.cos(look.ty - look.y)) * a; look.x += (look.tx - look.x) * a; if (Math.abs(look.ty - look.y) < .01) look.ty = null; }

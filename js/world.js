@@ -12,7 +12,7 @@ const UA = navigator.userAgent, PHONE = matchMedia('(pointer:coarse)').matches &
 const loader = new THREE.TextureLoader();
 export const manager = loader.manager;
 export function tex(name, { srgb = true, repeat = true, aniso = 8, mip = true } = {}) {
-  const t = loader.load('tex/' + name);
+  const t = loader.load('tex/' + name + '?v=2612280834');
   t.flipY = false;
   t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
   t.wrapS = t.wrapT = repeat ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping;
