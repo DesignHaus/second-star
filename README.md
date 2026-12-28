@@ -17,7 +17,9 @@ Keyboard: A D steer, W S height, Q E speed, drag to look, click to touch.
 Phone: gold stick steers, map button sails there for you.
 
 CREDITS
-Story and characters: after J. M. Barrie, Peter and Wendy (1911). Character, sky and surface art: ChatGPT images. Models: built in Blender 5.3. Music: original.
+Story and characters: after J. M. Barrie, Peter and Wendy (1911). Character, leaf, rock and reef art: ChatGPT images. Models: built in Blender 5.3. Music: original.
+Sky: "Kloofendal 48d Partly Cloudy (Pure Sky)" by Greg Zaal and Jarod Guest, Poly Haven (polyhaven.com), CC0, colour graded.
+Island shape: our own rain and river erosion simulation. Drifting clouds: our own volumetric renders.
 Recorded sounds, trimmed and looped, from the Blanket project:
   Waves by Luftrum (freesound.org/s/48412), CC BY
   Wind by felix.blume (freesound.org/s/217506), CC0
